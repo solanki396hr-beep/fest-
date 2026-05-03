@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusHub | Student Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px; /* Space for navbar */
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(10, 10, 10, 0.8);
+            border-right: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            left: 0;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            transition: var(--transition-fast);
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .sidebar-link.active i {
+            color: var(--primary);
+        }
+
+        .main-panel {
+            flex: 1;
+            margin-left: 250px;
+            padding: 2rem 3rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+        }
+
+        /* Ticket Card specific */
+        .ticket-card {
+            display: flex;
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .ticket-info {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 2px dashed rgba(255,255,255,0.1);
+        }
+
+        .ticket-qr {
+            width: 150px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* Timeline / Schedule */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 2px;
+            background: var(--glass-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.3rem;
+            top: 5px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .timeline-time {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: var(--font-heading);
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+
+    <nav class="navbar scrolled" style="padding: 1rem 2rem;">
+        <div class="nav-container" style="max-width: 100%;">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-sparkle gradient-text"></i>
+                CampusHub
+            </a>
+            <div class="nav-actions">
+                <div class="user-profile">
+                    <span style="margin-right: 1rem; font-weight: 500;">Student User</span>
+                    <img src="https://ui-avatars.com/api/?name=Student&background=8b5cf6&color=fff" alt="Profile" class="avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="#" class="sidebar-link active">
+                <i class="ph ph-ticket" style="font-size: 1.25rem;"></i>
+                My Tickets
+            </a>
+            <a href="#" class="sidebar-link">
+                <i class="ph ph-calendar-check" style="font-size: 1.25rem;"></i>
+                My Schedule
+            </a>
+            <a href="#" class="sidebar-link">
+                <i class="ph ph-trophy" style="font-size: 1.25rem;"></i>
+                Leaderboard / Points
+            </a>
+            <a href="#" class="sidebar-link" style="margin-top: auto; color: #ef4444;">
+                <i class="ph ph-sign-out" style="font-size: 1.25rem;"></i>
+                Log Out
+            </a>
+        </aside>
+
+        <!-- Main Panel -->
+        <main class="main-panel">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="section-title" style="margin-bottom: 0;">Welcome Back!</h1>
+                    <p class="section-subtitle">Manage your fest registrations and schedule.</p>
+                </div>
+            </div>
+
+            <!-- Gamification / Stats -->
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <p class="text-muted">Events Attended</p>
+                    <div class="stat-value gradient-text">4</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <p class="text-muted">Upcoming Events</p>
+                    <div class="stat-value" style="color: var(--secondary);">2</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <p class="text-muted">Campus Points</p>
+                    <div class="stat-value gradient-text">1,250</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+                <!-- Left Col: Tickets -->
+                <div>
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="ph-fill ph-ticket" style="color: var(--primary);"></i> Upcoming Passes
+                    </h3>
+
+                    <div class="ticket-card animate-slide-up">
+                        <div class="ticket-info">
+                            <span class="badge" style="width: fit-content;">Tech Fest</span>
+                            <h2 style="margin: 0.5rem 0;">TechNova 2026</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                                <i class="ph ph-map-pin"></i> NIT Surathkal | <i class="ph ph-calendar"></i> May 15-17
+                            </p>
+                            <p><strong>Pass Type:</strong> All-Access Premium</p>
+                            <p><strong>Registered for:</strong> Hackathon, AI Workshop</p>
+                        </div>
+                        <div class="ticket-qr">
+                            <!-- Placeholder QR Code -->
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=TechNova2026-Student123" alt="QR Code">
+                            <span style="color: #000; font-size: 0.7rem; font-weight: 700; margin-top: 0.5rem;">Scan at Entry</span>
+                        </div>
+                    </div>
+
+                    <div class="ticket-card animate-slide-up" style="animation-delay: 0.1s;">
+                        <div class="ticket-info">
+                            <span class="badge" style="width: fit-content; background: rgba(236,72,153,0.1); color: #ec4899; border-color: #ec4899;">Cultural</span>
+                            <h2 style="margin: 0.5rem 0;">Oasis '26</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                                <i class="ph ph-map-pin"></i> BITS Pilani | <i class="ph ph-calendar"></i> June 10
+                            </p>
+                            <p><strong>Pass Type:</strong> Pro-Night Pass</p>
+                        </div>
+                        <div class="ticket-qr">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Oasis26-Student123" alt="QR Code">
+                            <span style="color: #000; font-size: 0.7rem; font-weight: 700; margin-top: 0.5rem;">Scan at Entry</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Col: Schedule -->
+                <div>
+                    <div class="glass-card" style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">My Schedule (May 15)</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-time">09:00 AM</div>
+                                <h4>Opening Ceremony</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Main Auditorium</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">11:00 AM</div>
+                                <h4>Hackathon Kickoff</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Lab Complex 3</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">02:30 PM</div>
+                                <h4>AI/ML Workshop</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Seminar Hall B</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">08:00 PM</div>
+                                <h4>EDM Night</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Open Grounds</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;">Sync to Calendar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    
+
+
+    <!-- Professional AI Chatbot -->
+    <div class="chatbot-container hidden" id="chatWindow">
+        <div class="chatbot-header">
+            <div class="bot-profile">
+                <div class="bot-avatar">
+                    <i class="ph-fill ph-robot"></i>
+                    <div class="status-indicator"></div>
+                </div>
+                <div class="bot-info">
+                    <h4>FestConnect AI</h4>
+                    <p>Always active</p>
+                </div>
+            </div>
+            <button class="close-chat" id="closeChatBtn">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        <div class="chatbot-body" id="chatBody">
+            <div class="message bot">
+                <div class="msg-bubble">
+                    Hello! I'm your **CampusHub AI Guide**. How can I help you from the dashboard?
+                </div>
+                <div class="msg-time">Just now</div>
+            </div>
+        </div>
+        <div class="chatbot-footer">
+            <div class="input-wrapper">
+                <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="handleChatEnter(event)">
+                <button class="send-btn" onclick="sendChatMessage()">
+                    <i class="ph-fill ph-paper-plane-right"></i>
+                </button>
+            </div>
+            <div class="quick-replies" id="quickReplies">
+                <!-- Dynamic quick replies -->
+            </div>
+        </div>
+    </div>
+    
+    <button class="chatbot-toggle" id="chatToggleBtn">
+        <i class="ph-fill ph-chat-teardrop-dots"></i>
+    </button>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
